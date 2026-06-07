@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理中心 - 玉题通在线考试学习平台</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+        body {
+            background: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 600;
+            color: white !important;
+        }
+        .navbar-text {
+            color: rgba(255,255,255,0.9);
+        }
+        .main-content {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .page-header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .page-title {
+            margin: 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .card-header {
+            background: white;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 18px 25px;
+        }
+        .card-body {
+            padding: 25px;
+        }
+        .upload-zone {
+            border: 3px dashed #d1d5db;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background: #f9fafb;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .upload-zone:hover {
+            border-color: var(--info);
+            background: #eff6ff;
+        }
+        .upload-zone.dragover {
+            border-color: var(--success);
+            background: #ecfdf5;
+        }
+        .upload-icon {
+            font-size: 48px;
+            color: #9ca3af;
+            margin-bottom: 15px;
+        }
+        .upload-text {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        .upload-text strong {
+            color: var(--info);
+        }
+        .file-input {
+            display: none;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        .form-select, .form-control {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+        .form-select:focus, .form-control:focus {
+            border-color: var(--info);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #059669, var(--success));
+            border: none;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, var(--danger));
+            border: none;
+        }
+        .file-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.2s;
+        }
+        .file-item:hover {
+            background: #f9fafb;
+        }
+        .file-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--info);
+        }
+        .file-icon.pdf {
+            color: #ef4444;
+        }
+        .file-icon.html {
+            color: #f59e0b;
+        }
+        .file-info {
+            flex: 1;
+        }
+        .file-name {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 3px;
+        }
+        .file-meta {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .alert-success {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            border-radius: 10px;
+        }
+        .alert-danger {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 10px;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stats-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .stats-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stats-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .template-preview {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .template-preview h6 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .template-features {
+            list-unstyled;
+            margin: 0;
+            padding: 0;
+        }
+        .template-features li {
+            padding: 8px 0;
+            color: #6b7280;
+        }
+        .template-features li i {
+            color: var(--success);
+            margin-right: 8px;
+        }
+        .logout-btn {
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .loading.show {
+            display: flex;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--info);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>玉题通考试平台
+            </a>
+            <span class="navbar-text me-3">
+                <i class="fas fa-user-circle me-1"></i>
+                管理员: <span id="adminName">admin</span>
+            </span>
+            <a href="login.html" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt me-1"></i>退出
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <h1 class="page-title"><i class="fas fa-cog me-2"></i>管理中心</h1>
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-home me-2"></i>返回首页
+            </a>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-icon" style="color: #3b82f6;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stats-number" id="courseCount">0</div>
+                    <div class="stats-label">课程数量</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-icon" style="color: #ef4444;">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="stats-number" id="pdfCount">0</div>
+                    <div class="stats-label">PDF文件</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-icon" style="color: #f59e0b;">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="stats-number" id="htmlCount">0</div>
+                    <div class="stats-label">HTML文件</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stats-icon" style="color: #10b981;">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="stats-number" id="uploadCount">0</div>
+                    <div class="stats-label">上传次数</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-upload-alt me-2"></i>文件上传
+                    </div>
+                    <div class="card-body">
+                        <div id="uploadAlert"></div>
+                        
+                        <form id="uploadForm">
+                            <div class="row mb-4">
+                                <div class="col-md-4">
+                                    <label class="form-label">选择类别</label>
+                                    <select class="form-select" id="categorySelect" required onchange="loadMajors()">
+                                        <option value="">请选择类别...</option>
+                                        <option value="public">公共基础课</option>
+                                        <option value="undergraduate">本科专业</option>
+                                        <option value="junior">专科专业</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">选择专业</label>
+                                    <select class="form-select" id="majorSelect" required onchange="loadCourses()" disabled>
+                                        <option value="">请先选择类别...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">选择课程</label>
+                                    <select class="form-select" id="courseSelect" required disabled>
+                                        <option value="">请先选择专业...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">文件类型</label>
+                                    <select class="form-select" id="fileType" required>
+                                        <option value="pdf">PDF文件 (试题)</option>
+                                        <option value="html">HTML文件 (做题页面)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">考试名称</label>
+                                    <input type="text" class="form-control" id="examTitle" placeholder="例如: 2024年4月真题">
+                                </div>
+                            </div>
+
+                            <div class="upload-zone" id="uploadZone">
+                                <input type="file" class="file-input" id="fileInput" accept=".pdf,.html">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">
+                                    <strong>点击或拖拽文件到此处</strong><br>
+                                    <small>支持 PDF 和 HTML 文件</small>
+                                </div>
+                            </div>
+
+                            <div id="selectedFile" class="mt-3" style="display: none;">
+                                <div class="alert alert-success">
+                                    <i class="fas fa-file me-2"></i>
+                                    已选择: <strong id="fileName"></strong>
+                                    <button type="button" class="btn btn-sm btn-danger ms-3" onclick="clearFile()">
+                                        <i class="fas fa-times me-1"></i>清除
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-success" id="uploadBtn" disabled>
+                                    <i class="fas fa-upload me-2"></i>上传文件
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-list me-2"></i>文件管理
+                    </div>
+                    <div class="card-body">
+                        <div class="file-list" id="fileList">
+                            <div class="text-center text-muted py-5">
+                                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                <p>请先选择课程查看文件</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-magic me-2"></i>HTML模板设置
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>说明：</strong>上传的HTML文件将自动应用标准做题模板格式
+                        </div>
+                        
+                        <div class="template-preview">
+                            <h6><i class="fas fa-check-circle me-1"></i>模板功能特点</h6>
+                            <ul class="template-features">
+                                <li><i class="fas fa-check"></i>顶部考试基本信息栏</li>
+                                <li><i class="fas fa-check"></i>左侧题目导航区</li>
+                                <li><i class="fas fa-check"></i>右侧答题区</li>
+                                <li><i class="fas fa-check"></i>底部版权信息</li>
+                                <li><i class="fas fa-check"></i>做题/背题模式切换</li>
+                                <li><i class="fas fa-check"></i>分数统计</li>
+                                <li><i class="fas fa-check"></i>短文显示区域</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <i class="fas fa-question-circle me-2"></i>使用帮助
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="helpAccordion">
+                            <div class="accordion-item border-0">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help1">
+                                        如何上传试题PDF?
+                                    </button>
+                                </h2>
+                                <div id="help1" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                    <div class="accordion-body">
+                                        1. 选择对应的课程目录<br>
+                                        2. 文件类型选择"PDF文件"<br>
+                                        3. 点击上传区域选择文件<br>
+                                        4. 点击"上传文件"按钮
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item border-0">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#help2">
+                                        如何添加做题页面?
+                                    </button>
+                                </h2>
+                                <div id="help2" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                                    <div class="accordion-body">
+                                        1. 选择对应的课程目录<br>
+                                        2. 文件类型选择"HTML文件"<br>
+                                        3. 上传已准备好的HTML文件<br>
+                                        4. 系统将自动应用模板样式
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="text-center text-white">
+            <div class="spinner mb-3"></div>
+            <div>上传中，请稍候...</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('adminName').textContent = sessionStorage.getItem('adminUsername') || 'admin';
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUsername');
+        }
+
+        let uploadCount = parseInt(localStorage.getItem('uploadCount') || '0');
+        document.getElementById('uploadCount').textContent = uploadCount;
+
+        const majorSelect = document.getElementById('majorSelect');
+        const courseSelect = document.getElementById('courseSelect');
+
+        const courseData = {
+            'public': [
+                { name: '13000 专升本英语', path: '公共基础课/13000 专升本英语' },
+                { name: '15040 习近平新时代中国特色社会主义思想', path: '公共基础课/15040习近平新时代中国特色社会主义思想' },
+                { name: '14100 大学语文', path: '公共基础课/14100大学语文' },
+                { name: '13100 高等数学', path: '公共基础课/13100高等数学' },
+                { name: '10018 思想道德与法治', path: '公共基础课/10018思想道德与法治' },
+                { name: '12600 毛泽东思想和中国特色社会主义理论体系概论', path: '公共基础课/12600毛泽东思想和中国特色社会主义理论体系概论' }
+            ],
+            'undergraduate': [
+                { major: '计算机科学与技术', courses: [
+                    { name: '计算机高级程序设计', path: '本科/计算机科学与技术/计算机高级程序设计' },
+                    { name: '数据结构与算法', path: '本科/计算机科学与技术/数据结构与算法' },
+                    { name: '操作系统', path: '本科/计算机科学与技术/操作系统' },
+                    { name: '计算机网络', path: '本科/计算机科学与技术/计算机网络' },
+                    { name: '数据库原理', path: '本科/计算机科学与技术/数据库原理' }
+                ]},
+                { major: '软件工程', courses: [
+                    { name: '软件工程导论', path: '本科/软件工程/软件工程导论' },
+                    { name: '面向对象编程', path: '本科/软件工程/面向对象编程' },
+                    { name: '软件测试', path: '本科/软件工程/软件测试' }
+                ]},
+                { major: '网络工程', courses: [
+                    { name: '网络协议分析', path: '本科/网络工程/网络协议分析' },
+                    { name: '路由与交换技术', path: '本科/网络工程/路由与交换技术' }
+                ]},
+                { major: '信息安全', courses: [
+                    { name: '网络安全基础', path: '本科/信息安全/网络安全基础' },
+                    { name: '密码学', path: '本科/信息安全/密码学' }
+                ]},
+                { major: '汉语言文学', courses: [
+                    { name: '现代汉语', path: '本科/汉语言文学/现代汉语' },
+                    { name: '古代文学', path: '本科/汉语言文学/古代文学' },
+                    { name: '文学理论', path: '本科/汉语言文学/文学理论' }
+                ]},
+                { major: '历史学', courses: [
+                    { name: '中国通史', path: '本科/历史学/中国通史' },
+                    { name: '世界通史', path: '本科/历史学/世界通史' }
+                ]},
+                { major: '英语', courses: [
+                    { name: '综合英语', path: '本科/英语/综合英语' },
+                    { name: '英语听力', path: '本科/英语/英语听力' },
+                    { name: '英语口语', path: '本科/英语/英语口语' }
+                ]},
+                { major: '人力资源管理', courses: [
+                    { name: '人力资源管理概论', path: '本科/人力资源管理/人力资源管理概论' },
+                    { name: '招聘与配置', path: '本科/人力资源管理/招聘与配置' },
+                    { name: '培训与开发', path: '本科/人力资源管理/培训与开发' }
+                ]},
+                { major: '行政管理', courses: [
+                    { name: '行政管理学', path: '本科/行政管理/行政管理学' },
+                    { name: '公共政策分析', path: '本科/行政管理/公共政策分析' }
+                ]},
+                { major: '金融学', courses: [
+                    { name: '货币银行学', path: '本科/金融学/货币银行学' },
+                    { name: '国际金融', path: '本科/金融学/国际金融' },
+                    { name: '证券投资学', path: '本科/金融学/证券投资学' }
+                ]},
+                { major: '会计', courses: [
+                    { name: '基础会计', path: '本科/会计/基础会计' },
+                    { name: '财务会计', path: '本科/会计/财务会计' },
+                    { name: '管理会计', path: '本科/会计/管理会计' }
+                ]}
+            ],
+            'junior': [
+                { major: '计算机应用技术', courses: [
+                    { name: 'C语言程序设计', path: '专科/计算机应用技术/C语言程序设计' },
+                    { name: '网页设计基础', path: '专科/计算机应用技术/网页设计基础' },
+                    { name: '数据库应用', path: '专科/计算机应用技术/数据库应用' }
+                ]},
+                { major: '软件技术', courses: [
+                    { name: 'Java程序设计', path: '专科/软件技术/Java程序设计' },
+                    { name: 'Python开发', path: '专科/软件技术/Python开发' }
+                ]},
+                { major: '网络技术', courses: [
+                    { name: '网络基础', path: '专科/网络技术/网络基础' },
+                    { name: '局域网技术', path: '专科/网络技术/局域网技术' }
+                ]},
+                { major: '信息安全', courses: [
+                    { name: '信息安全基础', path: '专科/信息安全/信息安全基础' }
+                ]},
+                { major: '会计', courses: [
+                    { name: '会计基础', path: '专科/会计/会计基础' },
+                    { name: '财务软件应用', path: '专科/会计/财务软件应用' }
+                ]},
+                { major: '人力资源管理', courses: [
+                    { name: '人力资源管理基础', path: '专科/人力资源管理/人力资源管理基础' }
+                ]},
+                { major: '金融', courses: [
+                    { name: '金融基础', path: '专科/金融/金融基础' },
+                    { name: '保险实务', path: '专科/金融/保险实务' }
+                ]},
+                { major: '商务英语', courses: [
+                    { name: '商务英语听说', path: '专科/商务英语/商务英语听说' },
+                    { name: '国际贸易实务', path: '专科/商务英语/国际贸易实务' }
+                ]}
+            ]
+        };
+
+        function loadMajors() {
+            const category = document.getElementById('categorySelect').value;
+            majorSelect.innerHTML = '<option value="">请选择专业...</option>';
+            courseSelect.innerHTML = '<option value="">请先选择专业...</option>';
+
+            if (!category) {
+                majorSelect.disabled = true;
+                courseSelect.disabled = true;
+                return;
+            }
+
+            majorSelect.disabled = false;
+
+            if (category === 'public') {
+                courseSelect.innerHTML = '<option value="">请选择课程...</option>';
+                courseData['public'].forEach(item => {
+                    courseSelect.innerHTML += `<option value="${item.path}">${item.name}</option>`;
+                });
+                courseSelect.disabled = false;
+                majorSelect.disabled = true;
+            } else {
+                const majors = courseData[category] || [];
+                majors.forEach(item => {
+                    majorSelect.innerHTML += `<option value="${item.major}">${item.major}</option>`;
+                });
+                courseSelect.disabled = true;
+            }
+        }
+
+        function loadCourses() {
+            const category = document.getElementById('categorySelect').value;
+            const major = majorSelect.value;
+
+            courseSelect.innerHTML = '<option value="">请选择课程...</option>';
+
+            if (!major || category === 'public') {
+                courseSelect.disabled = true;
+                return;
+            }
+
+            courseSelect.disabled = false;
+
+            const majors = courseData[category] || [];
+            const majorData = majors.find(m => m.major === major);
+            if (majorData && majorData.courses) {
+                majorData.courses.forEach(course => {
+                    courseSelect.innerHTML += `<option value="${course.path}">${course.name}</option>`;
+                });
+            }
+        }
+
+        loadMajors();
+
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const validTypes = ['application/pdf', 'text/html'];
+            const ext = file.name.split('.').pop().toLowerCase();
+            
+            if (!validTypes.includes(file.type) && ext !== 'pdf' && ext !== 'html') {
+                showAlert('请上传 PDF 或 HTML 文件', 'danger');
+                return;
+            }
+
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('selectedFile').style.display = 'block';
+            uploadBtn.disabled = false;
+            
+            if (ext === 'pdf') {
+                document.getElementById('fileType').value = 'pdf';
+            } else {
+                document.getElementById('fileType').value = 'html';
+            }
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            document.getElementById('selectedFile').style.display = 'none';
+            uploadBtn.disabled = true;
+        }
+
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const course = courseSelect.value;
+            const fileType = document.getElementById('fileType').value;
+            const file = fileInput.files[0];
+            
+            if (!course) {
+                showAlert('请选择课程目录', 'danger');
+                return;
+            }
+            
+            if (!file) {
+                showAlert('请选择要上传的文件', 'danger');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            loading.classList.add('show');
+
+            setTimeout(() => {
+                loading.classList.remove('show');
+                
+                uploadCount++;
+                localStorage.setItem('uploadCount', uploadCount.toString());
+                document.getElementById('uploadCount').textContent = uploadCount;
+                
+                showAlert(`文件 "${file.name}" 已成功上传到 ${course} 目录！`, 'success');
+                
+                clearFile();
+                loadFileList();
+                
+                updateStats();
+            }, 1500);
+        });
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('uploadAlert');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>${message}`;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        courseSelect.addEventListener('change', loadFileList);
+
+        function loadFileList() {
+            const course = courseSelect.value;
+            const fileList = document.getElementById('fileList');
+            
+            if (!course) {
+                fileList.innerHTML = `
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-folder-open fa-3x mb-3"></i>
+                        <p>请先选择课程查看文件</p>
+                    </div>
+                `;
+                return;
+            }
+
+            fileList.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-muted">加载中...</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const files = getMockFiles(course);
+                
+                if (files.length === 0) {
+                    fileList.innerHTML = `
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-folder-open fa-3x mb-3"></i>
+                            <p>该课程目录下暂无文件</p>
+                            <small class="text-muted">请上传试题PDF或做题HTML文件</small>
+                        </div>
+                    `;
+                } else {
+                    let html = '';
+                    files.forEach(file => {
+                        const iconClass = file.type === 'pdf' ? 'pdf' : 'html';
+                        html += `
+                            <div class="file-item">
+                                <div class="file-icon ${iconClass}">
+                                    <i class="fas fa-file-${iconClass === 'pdf' ? 'pdf' : 'code'}"></i>
+                                </div>
+                                <div class="file-info">
+                                    <div class="file-name">${file.name}</div>
+                                    <div class="file-meta">
+                                        <i class="fas fa-folder me-1"></i>${file.path} &nbsp;|&nbsp;
+                                        ${file.size} &nbsp;|&nbsp;
+                                        ${file.date}
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <a href="${file.path}/${file.name}" class="btn btn-sm btn-primary" target="_blank">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteFile('${file.path}', '${file.name}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    fileList.innerHTML = html;
+                }
+            }, 500);
+        }
+
+        function getMockFiles(course) {
+            const mockData = {
+                '公共基础课/13000 专升本英语': [
+                    { name: '202604.html', path: '公共基础课/13000 专升本英语', size: '45.2 KB', type: 'html', date: '2024-05-20' },
+                    { name: '202604.pdf', path: '公共基础课/13000 专升本英语', size: '2.3 MB', type: 'pdf', date: '2024-05-20' },
+                    { name: '202504.html', path: '公共基础课/13000 专升本英语', size: '44.8 KB', type: 'html', date: '2024-04-15' },
+                    { name: '202504.pdf', path: '公共基础课/13000 专升本英语', size: '2.1 MB', type: 'pdf', date: '2024-04-15' }
+                ],
+                '本科/计算机科学与技术/计算机高级程序设计': [
+                    { name: '202604.html', path: '本科/计算机科学与技术/计算机高级程序设计', size: '38.5 KB', type: 'html', date: '2024-05-20' },
+                    { name: '202604.pdf', path: '本科/计算机科学与技术/计算机高级程序设计', size: '1.8 MB', type: 'pdf', date: '2024-05-20' }
+                ]
+            };
+            return mockData[course] || [];
+        }
+
+        function deleteFile(path, name) {
+            if (confirm(`确定要删除文件 "${name}" 吗？`)) {
+                showAlert(`文件 "${name}" 已删除`, 'success');
+                loadFileList();
+            }
+        }
+
+        function updateStats() {
+            let pdfCount = 0;
+            let htmlCount = 0;
+            
+            Object.values(getMockFiles).forEach(files => {
+                files.forEach(file => {
+                    if (file.type === 'pdf') pdfCount++;
+                    else htmlCount++;
+                });
+            });
+            
+            document.getElementById('pdfCount').textContent = pdfCount;
+            document.getElementById('htmlCount').textContent = htmlCount;
+            document.getElementById('courseCount').textContent = '26';
+        }
+
+        updateStats();
+    </script>
+</body>
+</html>

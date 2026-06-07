@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玉题通在线学习平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --edu-blue: #1565C0;
+            --edu-blue-light: #1976D2;
+            --edu-blue-dark: #0D47A1;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-blue-dark) 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--edu-blue) !important;
+            font-size: 1.4rem;
+        }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: var(--edu-blue) !important;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, #0D47A1 50%, #1565C0 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .logo-img {
+            max-height: 100px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .main-content {
+            padding: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .level-section {
+            margin-bottom: 50px;
+        }
+        .level-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+        .level-title i {
+            margin-right: 15px;
+        }
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        .category-desc {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        .major-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .major-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px 25px;
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .major-item:hover {
+            border-color: var(--edu-blue);
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: var(--edu-blue);
+            transform: scale(1.05);
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .course-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .course-card:hover {
+            border-color: var(--edu-blue);
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            transform: scale(1.02);
+        }
+        .course-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .course-name i {
+            margin-right: 10px;
+            color: var(--edu-blue);
+        }
+        .course-info {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .course-info i {
+            margin-right: 8px;
+        }
+        .exam-list {
+            margin-top: 18px;
+        }
+        .exam-list-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .exam-list-title i {
+            margin-right: 8px;
+            color: var(--edu-blue);
+        }
+        .exam-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        .exam-item:hover {
+            border-color: var(--edu-blue);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+        }
+        .exam-title {
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .exam-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-exam {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-blue-dark) 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .btn-exam:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+        .empty-category {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+        .empty-category i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        .empty-category p {
+            font-size: 1rem;
+        }
+        footer {
+            background: rgba(13, 71, 161, 0.95);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        footer p {
+            margin-bottom: 0;
+        }
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+        }
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .thesis-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+        .thesis-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        .thesis-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .thesis-title i {
+            margin-right: 15px;
+            color: var(--edu-blue);
+        }
+        .thesis-filter {
+            display: flex;
+            gap: 10px;
+        }
+        .thesis-filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .thesis-filter-btn:hover,
+        .thesis-filter-btn.active {
+            border-color: var(--edu-blue);
+            background: var(--edu-blue);
+            color: white;
+        }
+        .thesis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .thesis-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .thesis-card:hover {
+            border-color: var(--edu-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+        }
+        .thesis-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .thesis-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-blue-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .thesis-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .thesis-badge-undergraduate {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .thesis-badge-junior {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .thesis-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .thesis-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .thesis-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .thesis-meta-item i {
+            color: var(--edu-blue);
+        }
+        .thesis-abstract {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .thesis-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-thesis {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn-thesis-view {
+            background: linear-gradient(135deg, var(--edu-blue) 0%, var(--edu-blue-dark) 100%);
+            color: white;
+            border: none;
+        }
+        .btn-thesis-view:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        .btn-thesis-download {
+            background: white;
+            color: var(--edu-blue);
+            border: 2px solid var(--edu-blue);
+        }
+        .btn-thesis-download:hover {
+            background: var(--edu-blue);
+            color: white;
+        }
+        .thesis-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .thesis-modal.show {
+            display: flex;
+        }
+        .thesis-modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+        .thesis-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+        .thesis-modal-close:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .thesis-modal-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .thesis-modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        .thesis-modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .thesis-modal-body {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+        .thesis-modal-body h4 {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin: 20px 0 10px 0;
+        }
+        @media (max-width: 768px) {
+            .thesis-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .thesis-grid {
+                grid-template-columns: 1fr;
+            }
+            .thesis-filter {
+                flex-wrap: wrap;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            .stats-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .category-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            .major-list {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.jpg" alt="Logo" style="max-height: 45px; border-radius: 10px; margin-right: 10px;">
+                玉题通在线学习平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="bi bi-house-door"></i> 首页
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <img src="img/logo.jpg" alt="玉题通" class="logo-img">
+            <h1>玉题通在线学习平台</h1>
+            <p>海量题库 · 在线考试 · 视频讲解 · 随时学习</p>
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-number" id="majorCount">0</span>
+                    <span class="stat-label">专业总数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="courseCount">0</span>
+                    <span class="stat-label">课程总数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="examCount">0</span>
+                    <span class="stat-label">考试试卷</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        <div id="categoryList"></div>
+
+        <div class="thesis-section">
+            <div class="thesis-header">
+                <h2 class="thesis-title">
+                    <i class="bi bi-mortarboard"></i>
+                    毕业论文专区
+                </h2>
+                <div class="thesis-filter">
+                    <button class="thesis-filter-btn active" onclick="App.filterThesis('all')">全部论文</button>
+                    <button class="thesis-filter-btn" onclick="App.filterThesis('undergraduate')">本科论文</button>
+                    <button class="thesis-filter-btn" onclick="App.filterThesis('junior')">专科论文</button>
+                </div>
+            </div>
+            <div class="thesis-grid" id="thesisGrid">
+            </div>
+        </div>
+    </div>
+
+    <div class="thesis-modal" id="thesisModal">
+        <div class="thesis-modal-content">
+            <button class="thesis-modal-close" onclick="App.closeThesisModal()">&times;</button>
+            <div class="thesis-modal-header">
+                <h3 class="thesis-modal-title" id="thesisModalTitle"></h3>
+                <div class="thesis-modal-meta" id="thesisModalMeta"></div>
+            </div>
+            <div class="thesis-modal-body" id="thesisModalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-2">
+                <i class="bi bi-mortarboard-fill"></i> 玉题通在线学习平台 © 2026
+                <span class="mx-3">|</span>
+                <a href="login.html" class="text-white-50" style="text-decoration: none;">
+                    <i class="bi bi-gear-fill me-1"></i>管理员入口
+                </a>
+            </p>
+            <p class="mb-0 mt-3">
+                <img src="img/wechat.jpg" alt="微信公众号" style="max-height: 150px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        var App = {
+            init: function() {
+                this.loadCategories();
+                this.updateStats();
+            },
+
+            updateStats: function() {
+                var totalMajors = Database.majors.undergraduate.length + Database.majors.junior.length;
+                var totalCourses = 0;
+                var totalExams = 0;
+
+                Database.categories.forEach(function(cat) {
+                    totalCourses += cat.courses.length;
+                    cat.courses.forEach(function(course) {
+                        totalExams += course.exams ? course.exams.length : 0;
+                    });
+                });
+
+                document.getElementById('majorCount').textContent = totalMajors;
+                document.getElementById('courseCount').textContent = totalCourses;
+                document.getElementById('examCount').textContent = totalExams;
+            },
+
+            loadCategories: function() {
+                var container = document.getElementById('categoryList');
+                var html = '';
+
+                html += App.renderLevelSection('undergraduate', '本科专业', 'bi-mortarboard-fill');
+                html += App.renderLevelSection('junior', '专科专业', 'bi-book');
+
+                container.innerHTML = html;
+            },
+
+            renderLevelSection: function(level, title, icon) {
+                var html = '<div class="level-section">';
+                html += '<h2 class="level-title"><i class="bi ' + icon + '"></i>' + title + '</h2>';
+                html += '<div class="row">';
+
+                var categories = Database.categories.filter(function(c) {
+                    return c.level === level || c.level === 'all';
+                });
+
+                categories.forEach(function(category) {
+                    html += '<div class="col-lg-6">';
+                    html += App.renderCategory(category, level);
+                    html += '</div>';
+                });
+
+                html += '</div></div>';
+                return html;
+            },
+
+            renderCategory: function(category, level) {
+                var html = '<div class="category-card">';
+                html += '<div class="category-header">';
+                html += '<div class="category-icon" style="background: linear-gradient(135deg, ' + category.color + ' 0%, ' + App.ShadeColor(category.color, -20) + ' 100%);">';
+                html += '<i class="bi ' + category.icon + '"></i>';
+                html += '</div>';
+                html += '<div>';
+                html += '<h3 class="category-title">' + category.name + '</h3>';
+                html += '<p class="category-desc">' + category.description + '</p>';
+                html += '</div></div>';
+
+                if (category.courses && category.courses.length > 0) {
+                    html += '<div class="course-grid">';
+                    category.courses.forEach(function(course) {
+                        html += App.renderCourseCard(category.id, course);
+                    });
+                    html += '</div>';
+                } else {
+                    var majors = Database.majors[level] || [];
+                    var categoryMajors = majors.filter(function(m) { return m.categoryId === category.id; });
+
+                    if (categoryMajors.length > 0) {
+                        html += '<div class="major-list">';
+                        categoryMajors.forEach(function(major) {
+                            html += '<div class="major-item">';
+                            html += '<i class="bi bi-chevron-right"></i> ' + major.name;
+                            html += '</div>';
+                        });
+                        html += '</div>';
+                    } else {
+                        html += '<div class="empty-category">';
+                        html += '<i class="bi bi-inbox"></i>';
+                        html += '<p>该分类暂无课程，正在整理中...</p>';
+                        html += '</div>';
+                    }
+                }
+
+                html += '</div>';
+                return html;
+            },
+
+            renderCourseCard: function(categoryId, course) {
+                var html = '<div class="course-card">';
+                html += '<h4 class="course-name">';
+                html += '<i class="bi bi-journal-text"></i> ' + course.name;
+                html += '</h4>';
+                html += '<p class="course-info"><i class="bi bi-person"></i> ' + course.teacher + '</p>';
+
+                if (course.exams && course.exams.length > 0) {
+                    html += '<div class="exam-list">';
+                    html += '<p class="exam-list-title">';
+                    html += '<i class="bi bi-file-earmark-text"></i> 考试试卷 (' + course.exams.length + '套)';
+                    html += '</p>';
+
+                    course.exams.forEach(function(exam) {
+                        var pdfPath = exam.pdfUrl;
+                        var htmlPath = exam.htmlUrl;
+
+                        html += '<div class="exam-item">';
+                        html += '<span class="exam-title">' + exam.title + '</span>';
+                        html += '<div class="exam-btns">';
+
+                        if (htmlPath) {
+                            html += '<button class="btn-exam btn-sm" onclick="App.openExam(\'' + htmlPath + '\')">';
+                            html += '<i class="bi bi-pencil-square"></i> 在线做题';
+                            html += '</button>';
+                        }
+
+                        if (pdfPath) {
+                            html += '<button class="btn-download btn-sm" onclick="App.downloadPdf(\'' + pdfPath + '\', \'' + course.name + ' - ' + exam.title + '\')">';
+                            html += '<i class="bi bi-download"></i> 下载';
+                            html += '</button>';
+                        }
+
+                        html += '</div></div>';
+                    });
+
+                    html += '</div>';
+                }
+
+                html += '</div>';
+                return html;
+            },
+
+            openExam: function(url) {
+                window.open(url, '_blank');
+            },
+
+            lastDownloadTime: 0,
+            downloadInterval: 60000,
+
+            downloadPdf: function(url, title) {
+                var now = Date.now();
+                if (now - this.lastDownloadTime < this.downloadInterval) {
+                    var remaining = Math.ceil((this.downloadInterval - (now - this.lastDownloadTime)) / 1000);
+                    alert('下载过于频繁，请等待 ' + remaining + ' 秒后再试');
+                    return;
+                }
+
+                this.lastDownloadTime = now;
+                var timestamp = now.toString();
+                var link = document.createElement('a');
+                link.href = url + '?t=' + timestamp;
+                link.download = title + '_' + timestamp + '.pdf';
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            },
+
+            ShadeColor: function(color, percent) {
+                var R = parseInt(color.substring(1, 3), 16);
+                var G = parseInt(color.substring(3, 5), 16);
+                var B = parseInt(color.substring(5, 7), 16);
+
+                R = parseInt(R * (100 + percent) / 100);
+                G = parseInt(G * (100 + percent) / 100);
+                B = parseInt(B * (100 + percent) / 100);
+
+                R = (R < 255) ? R : 255;
+                G = (G < 255) ? G : 255;
+                B = (B < 255) ? B : 255;
+
+                R = Math.max(0, R);
+                G = Math.max(0, G);
+                B = Math.max(0, B);
+
+                var RR = ((R.toString(16).length === 1) ? "0" + R.toString(16) : R.toString(16));
+                var GG = ((G.toString(16).length === 1) ? "0" + G.toString(16) : G.toString(16));
+                var BB = ((B.toString(16).length === 1) ? "0" + B.toString(16) : B.toString(16));
+
+                return "#" + RR + GG + BB;
+            },
+
+            currentThesisFilter: 'all',
+
+            theses: [
+                {
+                    id: 1,
+                    title: "基于Spring Boot的在线考试系统设计与实现",
+                    level: "undergraduate",
+                    major: "计算机科学与技术",
+                    author: "张三",
+                    date: "2025-05-15",
+                    abstract: "本文设计并实现了一个基于Spring Boot框架的在线考试系统。系统采用B/S架构，使用Spring Boot作为后端框架，Vue.js作为前端框架，MySQL作为数据库。系统实现了用户管理、题库管理、在线考试、自动阅卷等功能，有效提升了考试管理的效率和准确性。",
+                    keywords: ["Spring Boot", "在线考试", "Vue.js", "MySQL"],
+                    content: "<h4>1 引言</h4><p>随着互联网技术的快速发展，传统的纸质考试方式已经无法满足现代教育的需求。在线考试系统作为一种新型的考试方式，具有效率高、成本低、易于管理等优点，越来越受到教育领域的重视。</p><h4>2 系统设计</h4><p>系统采用前后端分离的架构设计。前端使用Vue.js框架构建单页面应用，后端使用Spring Boot框架提供RESTful API服务。数据库采用MySQL，实现用户信息、题库、试卷、成绩等数据的存储。</p><h4>3 功能实现</h4><p>系统主要功能包括：用户注册登录、题库管理、试卷生成、在线答题、自动阅卷、成绩查询等。系统支持多种题型，包括选择题、判断题、填空题、简答题等。</p><h4>4 结论</h4><p>本系统经过测试，运行稳定，满足在线考试的基本需求，为教育信息化提供了有力的技术支撑。</p>"
+                },
+                {
+                    id: 2,
+                    title: "中小企业人力资源管理信息系统研究",
+                    level: "undergraduate",
+                    major: "人力资源管理",
+                    author: "李四",
+                    date: "2025-04-20",
+                    abstract: "本文针对中小企业人力资源管理现状，分析了信息化建设的必要性和可行性。设计并实现了一套适合中小企业的人力资源管理信息系统，系统包含组织架构管理、员工信息管理、考勤管理、薪酬管理等功能模块。",
+                    keywords: ["人力资源管理", "信息系统", "中小企业"],
+                    content: "<h4>1 引言</h4><p>中小企业是我国经济的重要组成部分，但普遍存在人力资源管理信息化程度低的问题。本文旨在设计一套适合中小企业的人力资源管理信息系统。</p><h4>2 需求分析</h4><p>通过对多家中小企业的调研，分析了人力资源管理的主要业务流程，确定了系统功能需求。</p><h4>3 系统设计</h4><p>系统采用SSH框架开发，使用MySQL数据库，实现了组织架构、员工档案、考勤、薪酬等核心功能。</p><h4>4 结论</h4><p>系统投入使用后，有效提高了企业人力资源管理效率，得到了用户的好评。</p>"
+                },
+                {
+                    id: 3,
+                    title: "会计电算化在企业财务管理中的应用研究",
+                    level: "undergraduate",
+                    major: "会计",
+                    author: "王五",
+                    date: "2025-06-10",
+                    abstract: "本文研究了会计电算化在企业财务管理中的应用，分析了传统财务管理的不足和会计电算化的优势。通过案例分析，探讨了会计电算化对提高财务管理效率、加强内部控制的作用。",
+                    keywords: ["会计电算化", "财务管理", "内部控制"],
+                    content: "<h4>1 引言</h4><p>会计电算化是会计工作与现代信息技术相结合的产物，对企业财务管理具有重要意义。</p><h4>2 会计电算化的优势</h4><p>相比传统手工会计，会计电算化具有处理速度快、精度高、存储量大、查询方便等优势。</p><h4>3 应用实践</h4><p>以某制造企业为例，介绍了会计电算化系统的应用效果。</p><h4>4 结论</h4><p>会计电算化的应用显著提高了企业财务管理的效率和准确性。</p>"
+                },
+                {
+                    id: 4,
+                    title: "高职院校学生在线学习行为分析",
+                    level: "junior",
+                    major: "计算机应用技术",
+                    author: "赵六",
+                    date: "2025-03-25",
+                    abstract: "本文通过对高职院校学生在线学习平台的使用数据分析，研究了学生的在线学习行为特征。分析了学习时长、访问频率、作业完成率等指标，为提升在线教学质量提供了数据支持。",
+                    keywords: ["在线学习", "学习行为分析", "高职教育"],
+                    content: "<h4>1 引言</h4><p>在线学习已成为高职院校重要的学习方式之一，分析学生学习行为对提升教学质量具有重要意义。</p><h4>2 研究方法</h4><p>采用数据挖掘技术，对学习平台的日志数据进行分析。</p><h4>3 研究结果</h4><p>发现学生的学习行为存在明显的规律性，不同类型学生的学习行为特征存在差异。</p><h4>4 结论</h4><p>研究结果可为在线教学改革提供参考。</p>"
+                },
+                {
+                    id: 5,
+                    title: "金融科技视角下的普惠金融发展研究",
+                    level: "undergraduate",
+                    major: "金融学",
+                    author: "孙七",
+                    date: "2025-05-08",
+                    abstract: "本文从金融科技角度分析了我国普惠金融的发展现状和趋势。研究了互联网支付、P2P网贷、互联网保险等金融科技业态对普惠金融的推动作用，并提出了发展建议。",
+                    keywords: ["金融科技", "普惠金融", "互联网金融"],
+                    content: "<h4>1 引言</h4><p>普惠金融旨在为社会所有阶层和群体提供金融服务，金融科技为其发展提供了新动力。</p><h4>2 金融科技与普惠金融</h4><p>分析了金融科技如何降低金融服务成本、扩大服务覆盖范围。</p><h4>3 发展建议</h4><p>提出了完善监管、加强技术创新、降低门槛等建议。</p>"
+                },
+                {
+                    id: 6,
+                    title: "汉语言文学专业学生写作能力培养研究",
+                    level: "junior",
+                    major: "汉语言文学",
+                    author: "周八",
+                    date: "2025-04-12",
+                    abstract: "本文研究了汉语言文学专业学生写作能力的培养路径。通过问卷调查和教学实践，分析了当前写作教学存在的问题，提出了多元化写作训练体系构建方案。",
+                    keywords: ["汉语言文学", "写作能力", "教学改革"],
+                    content: "<h4>1 引言</h4><p>写作能力是汉语言文学专业学生的核心能力之一。</p><h4>2 现状分析</h4><p>通过调研发现学生在写作方面存在的主要问题。</p><h4>3 培养策略</h4><p>提出了读写结合、实践训练、多元评价等培养策略。</p>"
+                }
+            ],
+
+            loadTheses: function() {
+                var container = document.getElementById('thesisGrid');
+                if (!container) return;
+                var html = '';
+                var filter = App.currentThesisFilter;
+
+                var filteredTheses = App.theses.filter(function(thesis) {
+                    return filter === 'all' || thesis.level === filter;
+                });
+
+                if (filteredTheses.length === 0) {
+                    html = '<div class="col-12 text-center py-5"><p class="text-muted">暂无论文数据</p></div>';
+                } else {
+                    filteredTheses.forEach(function(thesis) {
+                        html += App.renderThesisCard(thesis);
+                    });
+                }
+
+                container.innerHTML = html;
+            },
+
+            renderThesisCard: function(thesis) {
+                var badgeClass = thesis.level === 'undergraduate' ? 'thesis-badge-undergraduate' : 'thesis-badge-junior';
+                var badgeText = thesis.level === 'undergraduate' ? '本科' : '专科';
+
+                var html = '<div class="thesis-card">';
+                html += '<div class="thesis-card-header">';
+                html += '<div class="thesis-icon"><i class="bi bi-file-earmark-text"></i></div>';
+                html += '<span class="thesis-badge ' + badgeClass + '">' + badgeText + '</span>';
+                html += '</div>';
+                html += '<h4 class="thesis-card-title">' + thesis.title + '</h4>';
+                html += '<div class="thesis-meta">';
+                html += '<span class="thesis-meta-item"><i class="bi bi-person"></i>' + thesis.author + '</span>';
+                html += '<span class="thesis-meta-item"><i class="bi bi-calendar"></i>' + thesis.date + '</span>';
+                html += '<span class="thesis-meta-item"><i class="bi bi-book"></i>' + thesis.major + '</span>';
+                html += '</div>';
+                html += '<p class="thesis-abstract">' + thesis.abstract + '</p>';
+                html += '<div class="thesis-actions">';
+                html += '<button class="btn-thesis btn-thesis-view" onclick="App.viewThesis(' + thesis.id + ')">';
+                html += '<i class="bi bi-eye"></i> 查看详情';
+                html += '</button>';
+                html += '<button class="btn-thesis btn-thesis-download" onclick="App.downloadThesis(' + thesis.id + ')">';
+                html += '<i class="bi bi-download"></i> 下载';
+                html += '</button>';
+                html += '</div>';
+                html += '</div>';
+
+                return html;
+            },
+
+            filterThesis: function(level) {
+                App.currentThesisFilter = level;
+                document.querySelectorAll('.thesis-filter-btn').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                App.loadTheses();
+            },
+
+            viewThesis: function(id) {
+                var thesis = App.theses.find(function(t) { return t.id === id; });
+                if (!thesis) return;
+
+                document.getElementById('thesisModalTitle').textContent = thesis.title;
+
+                var metaHtml = '';
+                metaHtml += '<span><i class="bi bi-person"></i> 作者：' + thesis.author + '</span>';
+                metaHtml += '<span><i class="bi bi-calendar"></i> 发表日期：' + thesis.date + '</span>';
+                metaHtml += '<span><i class="bi bi-book"></i> 专业：' + thesis.major + '</span>';
+                document.getElementById('thesisModalMeta').innerHTML = metaHtml;
+
+                var bodyHtml = '<h4>摘要</h4><p>' + thesis.abstract + '</p>';
+                bodyHtml += '<h4>关键词</h4><p>' + thesis.keywords.join('、') + '</p>';
+                bodyHtml += '<h4>论文正文</h4>' + thesis.content;
+                document.getElementById('thesisModalBody').innerHTML = bodyHtml;
+
+                document.getElementById('thesisModal').classList.add('show');
+                document.body.style.overflow = 'hidden';
+            },
+
+            closeThesisModal: function() {
+                document.getElementById('thesisModal').classList.remove('show');
+                document.body.style.overflow = 'auto';
+            },
+
+            downloadThesis: function(id) {
+                var thesis = App.theses.find(function(t) { return t.id === id; });
+                if (!thesis) return;
+
+                var content = '标题：' + thesis.title + '\n\n';
+                content += '作者：' + thesis.author + '\n';
+                content += '日期：' + thesis.date + '\n';
+                content += '专业：' + thesis.major + '\n';
+                content += '关键词：' + thesis.keywords.join('、') + '\n\n';
+                content += '摘要：\n' + thesis.abstract + '\n\n';
+                content += '正文：\n' + thesis.content.replace(/<[^>]+>/g, '') + '\n';
+
+                var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = thesis.title + '_' + Date.now() + '.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            App.init();
+            App.loadTheses();
+        });
+
+        document.getElementById('thesisModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                App.closeThesisModal();
+            }
+        });
+    </script>
+</body>
+</html>
